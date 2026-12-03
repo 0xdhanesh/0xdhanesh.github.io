@@ -104,6 +104,24 @@ nav a {
   color:#c9d0d4}
 nav a:hover,nav a[aria-current],.brand:hover {
   color:var(--mint)}
+.dock {
+  position:fixed; z-index:50; left:50%; bottom:max(18px,env(safe-area-inset-bottom));
+  display:flex; align-items:flex-end; gap:22px; padding:12px 20px;
+  border:1px solid #ffffff25; border-radius:18px; background:rgba(16,30,44,.82);
+  box-shadow:0 12px 38px #07111c55,inset 0 1px #ffffff16;
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); transform:translateX(-50%)}
+.dock-item {
+  position:relative; display:flex; align-items:center; justify-content:center; gap:10px;
+  min-width:52px; height:52px; padding:0 14px;
+  color:#e4ebe9; border:1px solid #ffffff20; border-radius:13px;
+  background:linear-gradient(145deg,#ffffff18,#ffffff08); text-decoration:none;
+  margin-inline:calc((var(--dock-scale,1) - 1)*22px);
+  transform:translateY(0) scale(var(--dock-scale,1)); transform-origin:bottom center;
+  transition:margin .16s ease,transform .16s ease,background .16s ease,color .16s ease,border-color .16s ease}
+.dock-item svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dock-item:hover,.dock-item[aria-current="location"] {color:var(--mint);border-color:#a5d8c766;background:linear-gradient(145deg,#a5d8c729,#ffffff0d)}
+.dock-label {color:inherit;font-size:12px;font-weight:600;white-space:nowrap}
+.dock-item:focus-visible {outline:2px solid var(--mint);outline-offset:3px}
 .nav-contact {
   border:1px solid #6d7e86;
   padding:8px 18px;
@@ -598,8 +616,7 @@ blockquote {
 }
 
 @media(max-width:760px) {
-  html {
-  scroll-padding-top:130px}
+  html {scroll-padding-top:20px;scroll-padding-bottom:100px}
 .wrap {
   width:calc(100% - 40px)}
 .nav-wrap {
@@ -613,16 +630,6 @@ blockquote {
   font-size:11px}
 .monogram {
   font-size:29px}
-nav {
-  order:3;
-  justify-content:center;
-  width:100%;
-  gap:35px;
-  border-top:1px solid #ffffff18;
-  padding-top:2px}
-nav a {
-  font-size:12px;
-  min-height:35px}
 .nav-contact {
   font-size:11px;
   padding:5px 12px;
@@ -684,6 +691,8 @@ h1 {
   gap:25px}
 .contact {
   padding-block:45px}
+.dock {bottom:max(12px,env(safe-area-inset-bottom));gap:16px;padding:10px 16px;border-radius:16px}
+.dock-item {min-width:48px;height:48px;padding-inline:12px;gap:8px}
 .contact-inner {
   flex-direction:column;
   align-items:start;
@@ -726,6 +735,7 @@ footer p:nth-child(2) {
   transition:none!important;
   animation:none!important}
 }
+@media(hover:none) {.dock-item {transform:none}}
 
 @media print {
   @page {
